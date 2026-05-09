@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SSRF Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="container">
+        <h1>🔄 SSRF-Demo</h1>
+        <p class="subtitle">Server-Side Request Forgery - making the server fetch for you
+        </p>
+        <div id="diagram">
+            <div class="box" id="box-attacker">👤 You(Attacker)</div>
+            <div class="arrow">-></div>
+            <div class="box" id="box-server">🖥️ Vulnerable Server</div>
+            <div class="arrow">-></div>
+            <div class="box" id="box-target">🔒 Internal Target</div>
+        </div>
+
+        <div id="attack-list">
+            <div class="attack-card" onclick="showAttack('normal')">
+                <div class="attack-title">✅ Normal Request</div>
+                <div class="attack-desc">Fetch a legitimate external URL</div>
+            </div>
+            <div class="attack-card" onclick="showAttack('internal')">
+                <div class="attack-title">💥 Internal Network Access</div>
+                <div class="attack-desc">Access internal server via SSRF</div>
+            </div>
+            <div class="attack-card" onclick="showAttack('metadata')">
+                <div class="attack-title">☁️ Cloud Metadata Theft</div>
+                <div class="attack-desc">Steal AWS credentials via metadata API</div>
+            </div>
+            <div class="attack-card" onclick="showAttack('localhost')">
+                <div class="attack-title">🏠 Localhost Bypass</div>
+                <div class="attack-desc">Access admin panel on localhost</div>
+            </div>
+        </div>
+        <div id="result-area" class="hidden">
+            <div id="result-box"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
